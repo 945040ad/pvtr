@@ -204,8 +204,8 @@ func TestExecute(t *testing.T) {
 	c.Execute()
 
 	output := buf.String()
-	if !strings.Contains(output, "pvtr root command") {
-		t.Errorf("expected output to contain 'pvtr root command', got: %s", output)
+	if !strings.Contains(output, "pvtr runs security and compliance checks") {
+		t.Errorf("expected output to contain the root description, got: %s", output)
 	}
 	if !strings.Contains(output, "Available Commands:") {
 		t.Errorf("expected output to contain 'Available Commands:', got: %s", output)

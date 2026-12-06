@@ -43,8 +43,16 @@ func NewCLI(version, commitHash, builtAt string) *CLI {
 	}
 
 	c.rootCmd = &cobra.Command{
-		Use:              "pvtr",
-		Short:            "pvtr root command",
+		Use:   "pvtr",
+		Short: "Run security and compliance checks with pvtr plugins.",
+		Long: `pvtr runs security and compliance checks against your targets using plugins.
+
+Getting started:
+  1. Install a plugin:      pvtr install <namespace>/<plugin_id>
+  2. Write a config.yml that lists your targets and the plugin for each
+  3. Run the checks:        pvtr run -l info
+
+Results are written to evaluation_results/<target>/.`,
 		PersistentPreRun: c.persistentPreRun,
 	}
 
